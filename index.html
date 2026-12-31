@@ -105,6 +105,13 @@ body{padding:12px 12px 24px;place-items:start center}
 .gameview.quiz-mode .gameoptions{grid-template-columns:1fr;align-content:start}.gameview.quiz-mode p{font-weight:700;max-height:42%;overflow:auto}.gameview.quiz-mode .gameoptions button{min-height:25px;line-height:1.2;white-space:normal;text-align:left;padding:4px 7px}.gameview.quiz-mode h3[hidden]{display:none}
 #lifePanel{font-size:clamp(8px,2.4cqw,12px);font-weight:bold;text-align:center;padding:3px 0;letter-spacing:.4px}#lifePanel[hidden]{display:none}#lifeInfo{font:600 12px Arial;color:#243b31;text-align:center;background:#f4f0df;border-radius:8px;padding:8px;margin-top:8px} .screen[data-life="egg"] .stats,.screen[data-life="dead"] .stats{display:none}.screen[data-life="egg"] .pet,.screen[data-life="dead"] .pet{font-size:clamp(40px,17cqw,90px)}.screen[data-life="egg"] .pet{animation:eggrock 2s ease-in-out infinite}@keyframes eggrock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sheepy">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </head>
 <body>
 <main class="stage">

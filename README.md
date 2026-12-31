@@ -1,4 +1,4 @@
-# 🐑 Sheepy - Jw Object Tamagotchi
+# 🐑 Sheepy Tamagotchi (V9)
 
 Un animaletto virtuale da accudire ogni giorno, dalla nascita alla crescita.
 
@@ -6,14 +6,14 @@ Un animaletto virtuale da accudire ogni giorno, dalla nascita alla crescita.
 
 ## Come iniziare
 
-1. **Apri il link** con un browser (Chrome, Safari, Edge o Firefox). La versione online richiede Internet. Se invece hai ricevuto il file HTML, puoi aprirlo nel browser senza connessione, ma sul telefono i salvataggi potrebbero non essere conservati.
+1. **Apri il link** con Chrome (Android) o Safari (iPhone). Serve Internet la prima volta; dopo il gioco si apre anche offline.
 2. **Aspetta la schiusa.** All’inizio troverai un uovo: il conto alla rovescia dura 24 ore reali, anche a gioco chiuso.
 3. **Prenditi cura di lui.** Alla nascita i quattro indicatori partono da zero: nutri, disseta e fai studiare il tuo animaletto.
 
-### Aggiungilo alla schermata Home
+### Installalo come app
 
-- **Android (Chrome):** menu ⋮ → **Aggiungi a schermata Home**
-- **iPhone (Safari):** Condividi → **Aggiungi alla schermata Home** (fallo prima di iniziare a giocare)
+- **Android (Chrome):** menu ⋮ → **Aggiungi a schermata Home** → **Installa** (o **Installa app**)
+- **iPhone (Safari):** Condividi → **Aggiungi alla schermata Home** (se compare “Apri come app web”, lascialo attivo). Fallo prima di iniziare a giocare.
 
 ## Comandi
 
