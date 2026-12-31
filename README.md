@@ -1,4 +1,4 @@
-# 🐑 Sheepy Tamagotchi (V9)
+# 🐑 Sheepy - Jw Object Tamagotchi
 
 Un animaletto virtuale da accudire ogni giorno, dalla nascita alla crescita.
 
