@@ -158,7 +158,7 @@ const base={name:"JO",hunger:0,thirst:0,spirit:0,learn:0,age:0,days:0,last:Date.
 function newLife(prefs={}){const now=Date.now();const fresh={...base,seenSpirit:[],careKinds:[],last:now,born:0,eggAt:now,lastCare:0,phase:"egg"};for(const k of ["name","brightness","background","shell","animal","sound"])if(prefs[k]!==undefined)fresh[k]=prefs[k];return fresh}
 let s;try{const old=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");s=old?{...base,...old}:newLife(JSON.parse(localStorage.getItem("sheepy-save-v4")||"{}"))}catch{s=newLife()}
 function remaining(ms){const n=Math.max(0,Math.ceil(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,"0")).join(":")}
-function restartLife(){if(!confirm("Far nascere un nuovo uovo? I progressi di questa vita saranno azzerati."))return;s=newLife(s);selected=0;previous=[false,false,false,false];save();closeGame();toast("Un nuovo uovo! Si schiuderà fra 24 ore.")}
+function restartLife(){if(!confirm("Far nascere un nuovo uovo? I progressi di questa vita saranno azzerati."))return;s=newLife(s);selected=0;previous=[false,false,false,false];save();closeGame();toast("Un nuovo uovo ti aspetta!")}
 
 const menu=[{label:"MANGIA",kind:"food"},{label:"BEVI",kind:"water"},{label:"SPIRITUALITÀ",kind:"spirit"},{label:"STUDIO",kind:"study"},{label:"RIPOSO",kind:"rest"},{label:"STATO",kind:"status"},{label:"NOME",kind:"name"},{label:"IMPOSTAZIONI",kind:"settings"}];
 let selected=0,gameActive=false, optionIndex=0;
@@ -303,7 +303,7 @@ function elapsed(){const now=Date.now();let transition=false;
  if(now-s.lastCare>=WEEK){s.phase="dead";s.sleep=false;keys.forEach(k=>s[k]=0);transition=true;toast("Il tuo animaletto non ha ricevuto cure per sette giorni. Premi B per ricominciare.");}
  else {const h=Math.max(0,(now-s.last)/3600000);s.hunger=cap(s.hunger-h*2.1);s.thirst=cap(s.thirst-h*2.8);s.spirit=cap(s.spirit-h*.12);s.learn=cap(s.learn-h*.25);s.days=Math.max(0,Math.floor((now-s.born)/DAY));}}
  s.last=Math.max(now,s.last);if(transition){$("gameview").classList.remove("show");gameActive=false;previous=[false,false,false,false];}save();}
-elapsed();draw();if(s.phase==="egg")toast("Un piccolo uovo ti aspetta! Si schiuderà fra 24 ore.");else if(s.phase==="dead")toast("Il ciclo è terminato. Premi B per un nuovo uovo.");setInterval(()=>{elapsed();draw()},1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){elapsed();draw()}});
+elapsed();draw();if(s.phase==="egg")toast("Un piccolo uovo ti aspetta!");else if(s.phase==="dead")toast("Il ciclo è terminato. Premi B per un nuovo uovo.");setInterval(()=>{elapsed();draw()},1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){elapsed();draw()}});
 
 })();
 </script>
