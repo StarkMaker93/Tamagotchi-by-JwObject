@@ -2,7 +2,7 @@
 
 Un animaletto virtuale da accudire ogni giorno, dalla nascita alla crescita.
 
-**▶️ Gioca qui:** https://starkmaker93.github.io/sheepy/
+**▶️ Gioca qui:** https://starkmaker93.github.io/Tamagotchi-by-JwObject/
 
 ## Come iniziare
 
