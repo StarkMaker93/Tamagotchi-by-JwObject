@@ -1,4 +1,4 @@
-const CACHE="sheepy-app-1";
+const CACHE="jo-tamagotchi-2";
 const FILES=["./","index.html","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));

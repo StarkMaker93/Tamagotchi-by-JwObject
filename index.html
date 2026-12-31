@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#087f86">
-<title>Sheepy Tamagotchi V8</title>
+<title>JO Tamagotchi</title>
 <style>
 :root{
  --teal:#07999a;--teal2:#20c5b9;--deep:#07566b;--purple:#51449a;--purple2:#34286c;
@@ -110,7 +110,7 @@ body{padding:12px 12px 24px;place-items:start center}
 <link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sheepy">
+<meta name="apple-mobile-web-app-title" content="JO Tamagotchi">
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </head>
 <body>
@@ -125,7 +125,7 @@ body{padding:12px 12px 24px;place-items:start center}
   </div>
   <div class="screenframe">
    <div class="screen" id="screen">
-    <div class="statusline"><span id="petName">SHEEPY</span><span id="age">G 01</span></div>
+    <div class="statusline"><span id="petName">JO</span><span id="age">G 01</span></div>
     <div class="petstage"><div class="bubble" id="bubble">♥</div><div class="pet" id="pet">🐑</div></div>
     <div class="stats">
      <div><div class="stathead"><span class="ico">🥕</span><span>FAME</span><span class="val" id="hungerN">75</span></div><div class="track"><div class="fill" id="hungerB"></div></div></div>
@@ -154,7 +154,7 @@ body{padding:12px 12px 24px;place-items:start center}
 (()=>{
 const $=id=>document.getElementById(id);
 const DAY=86400000, WEEK=7*DAY, SAVE_KEY="sheepy-save-v9";
-const base={name:"SHEEPY",hunger:0,thirst:0,spirit:0,learn:0,age:0,days:0,last:Date.now(),sleep:false,spiritualDone:"",studyDone:"",brightness:100,background:"verde",shell:"turchese",animal:"sheep",spiritualDate:"",spiritualCount:0,seenSpirit:[],xp:0,careDate:"",careKinds:[],born:Date.now(),sound:false};
+const base={name:"JO",hunger:0,thirst:0,spirit:0,learn:0,age:0,days:0,last:Date.now(),sleep:false,spiritualDone:"",studyDone:"",brightness:100,background:"verde",shell:"turchese",animal:"sheep",spiritualDate:"",spiritualCount:0,seenSpirit:[],xp:0,careDate:"",careKinds:[],born:Date.now(),sound:false};
 function newLife(prefs={}){const now=Date.now();const fresh={...base,seenSpirit:[],careKinds:[],last:now,born:0,eggAt:now,lastCare:0,phase:"egg"};for(const k of ["name","brightness","background","shell","animal","sound"])if(prefs[k]!==undefined)fresh[k]=prefs[k];return fresh}
 let s;try{const old=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");s=old?{...base,...old}:newLife(JSON.parse(localStorage.getItem("sheepy-save-v4")||"{}"))}catch{s=newLife()}
 function remaining(ms){const n=Math.max(0,Math.ceil(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,"0")).join(":")}
@@ -271,7 +271,7 @@ function settings(){
   if(i===2){openGame("SFONDO","Scegli lo stile pixel dello sfondo.",["VERDE CLASSICO","BIANCO","GRIGIO SCURO"],j=>{s.background=["verde","bianco","grigio"][j];save();closeGame();draw();toast("Sfondo aggiornato.")})}
   if(i===3){openGame("COLORE SCOCCA","Scegli il colore esterno del Tamagotchi.",["TURCHESE","VERDE","BLU","ROSA","VIOLA","ROSSO","ARANCIO","GIALLO","BIANCO","NERO"],j=>{s.shell=["turchese","verde","blu","rosa","viola","rosso","arancio","giallo","bianco","nero"][j];save();closeGame();draw();toast("Colore della scocca aggiornato.")})}
   if(i===5){s.sound=!s.sound;save();closeGame();toast(s.sound?"Suono attivo":"Suono disattivato")}
-  if(i===6){save();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"sheepy-v6",state:s},null,2)],{type:"application/json"}));a.download="sheepy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);closeGame();toast("Backup esportato.")}
+  if(i===6){save();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"sheepy-v6",state:s},null,2)],{type:"application/json"}));a.download="jo-tamagotchi-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);closeGame();toast("Backup esportato.")}
   if(i===7){const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.onchange=async()=>{try{const data=JSON.parse(await input.files[0].text());if(data.format!=="sheepy-v6"||!data.state||!keys.every(k=>Number.isFinite(data.state[k])))throw Error();if(!confirm("Sostituire i progressi attuali con il backup?"))return;s=data.state.phase&&Number.isFinite(data.state.eggAt)&&Number.isFinite(data.state.last)?{...base,...data.state}:newLife(data.state);keys.forEach(k=>s[k]=cap(s[k]));elapsed();previous=keys.map(k=>s[k]>=100);save();closeGame();toast("Backup ripristinato.")}catch{toast("Backup non valido.")}};input.click()}
   if(i===4){openGame("LUMINOSITÀ","Scegli il livello di luminosità.",["BASSA 60%","NORMALE 85%","ALTA 100%"],j=>{s.brightness=[60,85,100][j];save();closeGame();draw();toast("Luminosità aggiornata.")})}
  });
@@ -279,14 +279,14 @@ function settings(){
 function act(){
  if(gameActive)return;elapsed();if(s.phase==="egg"){toast("L’uovo non è ancora pronto. Mancano "+remaining(s.eggAt+DAY-Date.now())+".");draw();return;}if(s.phase==="dead"){restartLife();return;}const item=menu[selected];s.sleep=false;
  if(item.kind==="food"){
-  if(s.hunger>=100){toast("Sheepy è già sazia!");return}
+  if(s.hunger>=100){toast(s.name+" non ha fame.");return}
   openGame("ORA DEL PRANZO","Che cosa vuoi offrirle?",["CAROTA +12","MELA +18","FIENO +24","ANNULLA"],i=>{const g=[12,18,24,0][i];if(g){s.hunger=cap(s.hunger+g);care("food");speak("Gnam! Che buon pranzetto!","♥");save()}closeGame()});
  }else if(item.kind==="water"){
-  if(s.thirst>=100){toast("Sheepy non ha sete.");return}
+  if(s.thirst>=100){toast(s.name+" non ha sete.");return}
   openGame("UNA BELLA BEVUTA","Scegli come dissetarla.",["SORSO +12","ACQUA +22","SORGENTE +30","ANNULLA"],i=>{const g=[12,22,30,0][i];if(g){s.thirst=cap(s.thirst+g);care("water");speak("Ahhh, che buona!","💧");save()}closeGame()});
  }else if(item.kind==="spirit"||item.kind==="study")quiz(item.kind);
  else if(item.kind==="rest"){s.sleep=true;speak("Zzz... a dopo!","Zz");save();draw()}
- else if(item.kind==="status"){openGame("COME STA SHEEPY?","Fame "+Math.round(s.hunger)+" · Sete "+Math.round(s.thirst)+" · Spiritualità "+Math.round(s.spirit)+" · Studio "+Math.round(s.learn)+" · Giorni "+s.days,["CHIUDI"],closeGame)}
+ else if(item.kind==="status"){openGame("COME STA "+s.name+"?","Fame "+Math.round(s.hunger)+" · Sete "+Math.round(s.thirst)+" · Spiritualità "+Math.round(s.spirit)+" · Studio "+Math.round(s.learn)+" · Giorni "+s.days,["CHIUDI"],closeGame)}
  else if(item.kind==="name"){settings()}
  else if(item.kind==="settings")settings();
 }

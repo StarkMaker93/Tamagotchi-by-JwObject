@@ -1,4 +1,4 @@
-# Passaggio di consegne – README di Sheepy Tamagotchi
+# Passaggio di consegne – JO Tamagotchi
 
 ## Obiettivo
 Creare un README.md per il repository GitHub di Sheepy Tamagotchi (app HTML, V9), partendo dalla guida utente PDF (Sheepy_Tamagotchi_Guida_utente.pdf, 3 pagine).
@@ -13,13 +13,16 @@ Creare un README.md per il repository GitHub di Sheepy Tamagotchi (app HTML, V9)
 ## Nuova richiesta
 App installabile su Chrome Android e Safari, icona a forma di Tamagotchi (non una pecora), ZIP completo e procedura passo passo. L'utente non ha ancora condiviso il link e accetta modifiche.
 
+## Nome
+L’app si chiama JO Tamagotchi (non Sheepy). Cambiati titolo, nome sotto l’icona, nome predefinito, messaggi, file di backup, README. Restano volutamente le chiavi interne sheepy-save-v9 e il formato backup sheepy-v6 per non perdere i salvataggi. Il PDF guida dell’utente dice ancora Sheepy.
+
 ## Stato
 - Completato: manifest, icone, service worker, index.html, README, test.
 - A metà: nulla.
 - Mancante (utente): caricare i file su GitHub e provare su Android e iPhone.
 
 ## File (tutti nella radice del repository)
-- index.html: il file v9 con sole righe aggiunte prima di </head> (manifest, icone, meta Apple, registrazione sw). Logica del gioco invariata.
+- index.html: il file v9 con sole righe aggiunte prima di </head> (manifest, icone, meta Apple, registrazione sw). Logica del gioco invariata; nome visibile cambiato.
 - manifest.json: nome, avvio, modalità standalone, icone.
 - icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png: icone.
 - sw.js: offline; prima rete, poi cache.
@@ -34,7 +37,7 @@ App installabile su Chrome Android e Safari, icona a forma di Tamagotchi (non un
 
 ## Test ed errori noti
 - Chromium locale: nessun errore di manifest o installabilità, salvataggio creato, ricarica offline riuscita.
-- Non provato su telefoni reali né su Safari. Il titolo interno dice ancora V8.
+- Non provato su telefoni reali né su Safari. 
 
 ## Avvio e prossimi passi
 1. Esporta backup dal gioco, se serve.
